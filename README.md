@@ -1,6 +1,5 @@
 # 📃 Laravel Dynamic Menu
 
-[![StyleCI](https://styleci.io/repos/124873581/shield?branch=master)](https://styleci.io/repos/124873581)
 
 This package provides the foundation to build entirely dynamic database powered navigation menus for your web application.
 
