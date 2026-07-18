@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '7.0'
+            composer: '2.2'
+            illuminate: '^5.5'
+            dependencies: lowest
+          - php: '8.5'
+            composer: latest
+            illuminate: '^13.0'
+            dependencies: highest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:${{ matrix.composer }}
+          extensions: pdo_sqlite
+          coverage: none
+      - run: composer validate --strict
+      - run: composer require illuminate/database:${{ matrix.illuminate }} illuminate/support:${{ matrix.illuminate }} --no-update --no-interaction
+      - if: matrix.dependencies == 'lowest'
+        run: composer update --prefer-lowest --prefer-stable --no-interaction
+      - if: matrix.dependencies == 'highest'
+        run: composer update --prefer-stable --no-interaction
+      - run: vendor/bin/phpunit --bootstrap vendor/autoload.php tests
