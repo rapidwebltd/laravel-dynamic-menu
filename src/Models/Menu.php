@@ -22,12 +22,15 @@ class Menu extends Model
         return $this->allMenuItems()->where('parent_id', 0)->with('menuItems');
     }
 
-    public function add(string $name, Menuable $menuable = null, int $parent_id = 0)
+    public function add(string $name, Menuable $menuable = null, int $parent_id = 0, $display_order = null)
     {
         $menuItem = new MenuItem();
         $menuItem->menu_id = $this->id;
         $menuItem->parent_id = $parent_id;
         $menuItem->name = $name;
+        $menuItem->display_order = $display_order === null
+            ? ((float) $this->allMenuItems()->where('parent_id', $parent_id)->max('display_order')) + 1
+            : $display_order;
 
         if ($menuable) {
             $menuItem->menuable_id = $menuable->id;

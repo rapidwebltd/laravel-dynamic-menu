@@ -9,6 +9,7 @@ class MenuItem extends Model
 {
     protected $table = 'ldm_menu_items';
     protected $with = ['menuItems', 'menuable'];
+    protected $casts = ['display_order' => 'float'];
 
     public function menu()
     {
@@ -25,9 +26,9 @@ class MenuItem extends Model
         return $this->morphTo();
     }
 
-    public function add(string $name, Menuable $menuable = null)
+    public function add(string $name, Menuable $menuable = null, $display_order = null)
     {
-        return $this->menu->add($name, $menuable, $this->id);
+        return $this->menu->add($name, $menuable, $this->id, $display_order);
     }
 
     public function url()
